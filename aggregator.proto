@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package aggregator;
+
+message PriceLevel {
+  double price = 1;
+  double size = 2;
+}
+
+message OrderBookSide {
+  repeated PriceLevel levels = 1;
+}
+
+message AggregatedOrderBook {
+  OrderBookSide bids = 1;
+  OrderBookSide asks = 2;
+}
+
+service AggregatorService {
+  // Server streaming: client subscribes to order book updates
+  rpc SubscribeOrderBook(SubscribeRequest) returns (stream AggregatedOrderBook);
+}
+
+message SubscribeRequest {
+  // Reserved for future filters (e.g., symbol)
+}
+

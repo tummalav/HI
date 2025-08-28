@@ -1,0 +1,16 @@
+{
+  "cexs": [
+    { "type": "rest", "name": "CEX1", "url": "https://api.cex1.com/orderbook/BTCUSDT", "poll_interval_ms": 1000 },
+    { "type": "wss",  "name": "CEX2", "url": "wss://stream.cex2.com/ws/BTCUSDT" },
+    { "type": "mock", "name": "CEX3" }
+  ],
+  "normalization": {
+    "price_decimals": 2,
+    "size_decimals": 6,
+    "lot_size": 0.000001,
+    "outlier_threshold": 0.1,
+    "min_size": 0.000001,
+    "max_size": 1000
+  }
+}
+

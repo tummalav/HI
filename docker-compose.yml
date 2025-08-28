@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  aggregator:
+    build:
+      context: .
+      dockerfile: Dockerfile.aggregator
+    ports:
+      - "50051:50051"
+    networks:
+      - hinet
+  bbo_client:
+    build:
+      context: .
+      dockerfile: Dockerfile.bbo_client
+    depends_on:
+      - aggregator
+    networks:
+      - hinet
+networks:
+  hinet:
+    driver: bridge
+
